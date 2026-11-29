@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>พี่แบงค์ — ศูนย์รวมกฎและช่องทางบริการ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#070709;--card:rgba(17,18,24,0.9);--silver:#f2f4f8;--mid:#b4bccb;--dim:#737c8f;--red:#ff2a55;--line:rgba(180,188,203,0.22);--r:16px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;font-family:'Noto Sans Thai',sans-serif;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(225,29,72,0.22),transparent 65%),radial-gradient(circle at 18% 28%,rgba(148,163,184,0.12),transparent 55%),linear-gradient(180deg,#070709,#0d0e12 55%,#060608);color:var(--silver);line-height:1.65;overflow-x:hidden}
+    .smoke{position:fixed;inset:-15%;z-index:-1;pointer-events:none;opacity:.4;filter:blur(34px);background:radial-gradient(circle at 25% 35%,rgba(203,213,225,.12),transparent 36%),radial-gradient(circle at 78% 30%,rgba(225,29,72,.15),transparent 40%);animation:drift 16s ease-in-out infinite alternate}
+    @keyframes drift{from{transform:translate(-2%,-1%)}to{transform:translate(2%,2%)}}
+    .wrap{max-width:900px;margin:0 auto;padding:24px 16px 76px}
+    .hero{text-align:center;padding:32px 20px;border-radius:var(--r);background:linear-gradient(160deg,rgba(24,26,35,.94),rgba(10,11,15,.98));border:1px solid var(--line);box-shadow:0 20px 45px rgba(0,0,0,.75),0 0 26px rgba(225,29,72,.3);margin-bottom:18px}
+    .crown{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,rgba(255,42,85,.3),rgba(15,16,22,.95) 72%);border:1px solid rgba(255,255,255,.2);box-shadow:0 0 24px rgba(225,29,72,.45)}
+    .tag{display:inline-block;font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:2.4px;color:var(--red);background:rgba(225,29,72,.14);border:1px solid rgba(255,42,85,.35);padding:3px 11px;border-radius:999px;margin-bottom:8px}
+    .title{font-size:clamp(2rem,6vw,3.1rem);font-weight:700;background:linear-gradient(180deg,#fff,#cbd5e1 52%,#7b8496);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(225,29,72,.3))}
+    .sub{margin-top:6px;color:var(--mid);font-size:.95rem}.sub b{color:var(--red)}
+    .actions{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    .btn{padding:10px 16px;border-radius:11px;font-family:'Noto Sans Thai',sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.2s}
+    .btn-red{background:linear-gradient(135deg,#e11d48,#881337);color:#fff;border-color:rgba(255,82,118,.5)}
+    .btn-dark{background:rgba(255,255,255,.05);color:var(--silver);border-color:var(--line)}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:10px;z-index:20;padding:7px;border-radius:var(--r);background:rgba(11,12,16,.9);backdrop-filter:blur(12px);border:1px solid var(--line);margin-bottom:18px}
+    .tab{padding:10px 8px;border-radius:11px;border:1px solid transparent;background:none;color:var(--mid);font-family:'Noto Sans Thai',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+    .tab small{font-size:.72rem;color:var(--dim)}
+    .tab.active{color:#fff;background:linear-gradient(155deg,rgba(225,29,72,.28),rgba(24,26,35,.95));border-color:rgba(255,42,85,.45)}
+    .tab.active small{color:#fda4af}
+    .panel{display:none}.panel.active{display:block}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;box-shadow:0 16px 38px rgba(0,0,0,.6)}
+    .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(180,188,203,.14)}
+    .h-left{display:flex;align-items:center;gap:10px}.bar{width:5px;height:24px;border-radius:9px;background:linear-gradient(180deg,var(--red),#881337)}
+    .h-title{font-size:1.22rem;font-weight:700}.pill{font-size:.8rem;font-weight:600;color:#fecdd3;background:rgba(225,29,72,.16);border:1px solid rgba(255,42,85,.35);padding:3px 11px;border-radius:999px}
+    .search{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(9,10,14,.92);color:var(--silver);font-family:'Noto Sans Thai',sans-serif;font-size:.92rem;margin-bottom:14px;outline:none}
+    .search:focus{border-color:var(--red)}
+    .list{display:flex;flex-direction:column;gap:9px}
+    .item{display:grid;grid-template-columns:42px 1fr;gap:11px;align-items:start;padding:12px 14px;border-radius:11px;background:rgba(11,12,17,.8);border:1px solid rgba(180,188,203,.11)}
+    .num{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(145deg,rgba(225,29,72,.38),rgba(30,33,45,.95));border:1px solid rgba(255,42,85,.45)}
+    .txt{color:#e2e8f0;font-size:.94rem;white-space:pre-line;word-break:break-word}
+    .pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
+    .pay{padding:16px;border-radius:11px;background:rgba(12,13,18,.92);border:1px solid var(--line)}
+    .pay-lbl{font-size:.8rem;color:#fda4af;font-weight:600;margin-bottom:6px}
+    .pay-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+    .pay-no{font-family:'Chakra Petch',sans-serif;font-size:1.25rem;font-weight:700;color:#fff}
+    .copy{padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--silver);font-family:'Noto Sans Thai',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer}
+    .note{padding:13px 15px;border-radius:11px;background:rgba(225,29,72,.1);border:1px solid rgba(255,42,85,.35);color:#ffe4e6;font-size:.9rem}
+    .g-list{display:grid;gap:10px}.g-item{padding:13px 15px;border-radius:11px;background:rgba(11,12,17,.82);border-left:3px solid var(--red);border-top:1px solid rgba(180,188,203,.12);border-right:1px solid rgba(180,188,203,.12);border-bottom:1px solid rgba(180,188,203,.12)}
+    .g-item h3{font-size:.98rem;color:#fff;margin-bottom:3px}.g-item p{font-size:.9rem;color:var(--mid)}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:#111218;color:#fff;border:1px solid var(--red);padding:10px 16px;border-radius:10px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:99;white-space:nowrap}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .foot{text-align:center;margin-top:24px;color:var(--dim);font-size:.82rem}
+    @media(max-width:700px){.tabs{grid-template-columns:repeat(2,1fr)}.pay-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="smoke"></div>
+  <main class="wrap">
+    <header class="hero">
+      <div class="crown"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M3 18L5 8L9.5 13L12 6L14.5 13L19 8L21 18H3Z" fill="#f8fafc" stroke="#ff2a55" stroke-width="1.4" stroke-linejoin="round"/><rect x="3.5" y="19.5" width="17" height="2" rx="1" fill="#ff2a55"/><circle cx="12" cy="14.5" r="1.4" fill="#ff2a55"/></svg></div>
+      <div class="tag">CHAIN &amp; CROWN DARK EDITION</div>
+      <h1 class="title">พี่แบงค์</h1>
+      <p class="sub"><b>กฎหลัก 33 ข้อ</b> • <b>กฎเช็กกลาง ราซอส 11 ข้อ</b> • ช่องโอนเงิน • แนวทางการบริการ</p>
+      <div class="actions">
+        <a class="btn btn-red" href="https://discord.gg/nB3MGy49F" target="_blank" rel="noopener noreferrer">เข้า Discord พี่แบงค์</a>
+        <button class="btn btn-dark" type="button" onclick="copyText('https://discord.gg/nB3MGy49F','คัดลอกลิงก์ดิสแล้ว')">คัดลอกลิงก์ดิส</button>
+      </div>
+    </header>
+    <nav class="tabs">
+      <button class="tab active" type="button" data-t="main" onclick="setTab('main')"><span>กฎหลัก</span><small>33 ข้อ</small></button>
+      <button class="tab" type="button" data-t="check" onclick="setTab('check')"><span>กฎเช็กกลาง</span><small>ราซอส 11 ข้อ</small></button>
+      <button class="tab" type="button" data-t="pay" onclick="setTab('pay')"><span>ช่องทางโอน</span><small>กสิกร / วอเล็ต</small></button>
+      <button class="tab" type="button" data-t="svc" onclick="setTab('svc')"><span>แนวทางบริการ</span><small>การดูแล &amp; ติดต่อ</small></button>
+    </nav>
+    <section id="p-main" class="panel active"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">กฎหลัก — พี่แบงค์</h2></div><span class="pill" id="c-main">ทั้งหมด 33 ข้อ</span></div><input id="q-main" class="search" type="search" placeholder="ค้นหากฎหลัก..." oninput="drawMain()"/><div id="l-main" class="list"></div></div></section>
+    <section id="p-check" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">กฎเช็กกลาง ราซอส</h2></div><span class="pill" id="c-check">ทั้งหมด 11 ข้อ</span></div><input id="q-check" class="search" type="search" placeholder="ค้นหากฎเช็กกลาง..." oninput="drawCheck()"/><div id="l-check" class="list"></div></div></section>
+    <section id="p-pay" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">ช่องทางการโอนเงิน — พี่แบงค์</h2></div><span class="pill">ตรวจชื่อก่อนโอน</span></div><div class="pay-grid"><div class="pay"><div class="pay-lbl">ธนาคารกสิกรไทย</div><div class="pay-row"><span class="pay-no">207-8-47812-0</span><button class="copy" type="button" onclick="copyText('207-8-47812-0','คัดลอกเลขกสิกรแล้ว')">คัดลอก</button></div><div>ชื่อบัญชี: <b>นพดล บุญนะ</b></div></div><div class="pay"><div class="pay-lbl">TrueMoney Wallet</div><div class="pay-row"><span class="pay-no">0948383279</span><button class="copy" type="button" onclick="copyText('0948383279','คัดลอกเบอร์วอเล็ตแล้ว')">คัดลอก</button></div><div>ชื่อบัญชี: <b>นพดล บุญนะ</b></div></div></div><div class="note">ตรวจสอบเลขบัญชี/เบอร์วอเล็ต และชื่อบัญชี <b>นพดล บุญนะ</b> ให้ตรงทุกครั้งก่อนโอน และเก็บสลิปไว้เป็นหลักฐาน</div></div></section>
+    <section id="p-svc" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">แนวทางการให้บริการ — พี่แบงค์</h2></div><span class="pill">ชัดเจน • มีหลักฐาน</span></div><div class="g-list"><div class="g-item"><h3>1. ยึดตามกฎและหลักฐาน</h3><p>ตัดสินตามกฎหลัก 33 ข้อ กฎเช็กกลาง ราซอส 11 ข้อ และหลักฐานคลิป/รูปที่ครบถ้วน</p></div><div class="g-item"><h3>2. การแจ้งกฎและแก้ไข</h3><p>ยึดตามกฎที่แจ้งก่อนเริ่มรายการ ข้อความแก้ไขหรือแจ้งทีหลังให้เป็นไปตามกฎ</p></div><div class="g-item"><h3>3. ช่องทางติดต่อหลัก</h3><p>เข้า Discord พี่แบงค์ได้ที่ <a href="https://discord.gg/nB3MGy49F" target="_blank" rel="noopener noreferrer" style="color:#fda4af">https://discord.gg/nB3MGy49F</a></p></div><div class="g-item"><h3>4. การโอนเงิน</h3><p>กสิกรไทย <b>207-8-47812-0</b> หรือ TrueMoney Wallet <b>0948383279</b> ชื่อ <b>นพดล บุญนะ</b></p></div></div></div></section>
+    <footer class="foot">พี่แบงค์ • ศูนย์รวมกฎและช่องทางบริการ</footer>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script>
+    const MAIN_RULES=[
+      "แบนออก แบนรหัสหมด แบนด้าน แบนอก ไม่นับ",
+      "1เกมส์ ด้าน1 เรื่อง ไม่นับ+",
+      "กฏมีแบนร่าง แบนสิงห์ ผิดกฏหัก กรณีคนโอนลงเล่นเองไม่หัก สปอนไม่ตั้งชื่อแต่หัก ถ้าในคดูไม่มีปรับทับร่างสิงห์ หักตามกฎ",
+      "กฎแบนระเบิดปาในวงแดงไม่หัก พอกวงแดงหัก\"",
+      "สัตว์เลี้ยงว่าง สคิวว่าง พว่าง ไม่คือปืน ไม่หักเสียเปรียบ",
+      "ด้านช็อตแปลก กรณีช็อตแปลก รีสกอแซร์จอเล่นทั้ง 2ฝ่าย จะยกได้ก็ต่อเมื่อคนด้านเป็นคนอกหรือยินยอมทั้ง2ฝ่ายถึงยกได้",
+      "นั่งแคปสกอวิน 0-0 จะนับแต่กดำ พวกอร์ด/ซอง/ดวง/ถอดสติน/ไอวอ (ชนิดหัวหัวไม่ใช่กดูดำทุกกฎ)ละขึ้นอยู่กับกดูกลางนับหรือไม่นับ",
+      "สร้างผิด กรณ์เล่นใหม่หัวแต่สร้างปรับตัว ไม่หักวินแรกจะไม่นับ รับรู้ละยังเล่นพับสกอปกติ",
+      "ติดกลางเกม มียอนครบไม่ปรับ แบนปรับ",
+      "รองเท้าในเกมส์หักไหม?? ถ้าในกฎไม่แบนไม่พักน่า",
+      "ปืนพกที่ใช้ยังหรือถือแล้วไม่หักคือกดูอะไร? คือ กฎบังคับถือ",
+      "ปืนพกที่คือและยิงคือกดูอะไร? ถ้าถือละยัง กฏล้วน กฎใช้ได้แค่ใน แต่ถือไม่หัก",
+      "กฎนกล้วนเหลี่ยมไหม ถ้าในกฎเขียนชัดเจนะนับ",
+      "สกอเท่า ขอร์สกอได้ไหม ถ้ายินยอม รีได้รับสถอนำ สกอตาม ไม่มาเกิน 30 นาที ปรับไหม? ถ้าสถอนำหาย 30 นาที ไม่ปรับ ถ้า สกอตามหาย 30 นาทีปรับ",
+      "มีแอพEsing ในเครื่องปรับหมดยกเว้นกรณีที่มีแอพเกมอื่นเช่นโรบอด มายคราฟ ถึงจะไม่ปรับ ถ้าโชว์ได้ว่าเชื่อมกับแอพอื่น",
+      "กรณีขอยก : ขอยกได้ถ้ายกไม่เริ่มเกมหักค่ากลางคนยก",
+      "สกอเท่ายกได้ด้านได้ทั้งคู่",
+      "ขอย้อน เล่นอีกเครื่องโอนอีกเครื่อง สามารถอดคล้องเข้าย้อนได้รับ",
+      "เจอแอพ proxy ในประวัติการสั่งซื้อ หรือ ในประวัติการค้นหาไม่ปรับ ถ้าไม่ลงเครื่องเธอแอพที่ลบล่าสุดไม่โหลดกลับมา\n\nภายใน30นาที่ปรับ โหลดแล้วเจอพร้อกซี่ปรับถ้า ยังไม่เกิน 24 ชม. ถ้าเกิน24 ชม. ไม่ปรับ +",
+      "ปิดกฎก่อนหรือปิดกฎหลัง จะนับกฏล่าสุด แต่ต้องปิดก่อนกฎ",
+      "ปิดกฏห้ามปิดเกมส์หลังจบเกมส์ นับไหม จะนับก็ต่อเมื่อปักก่อนจะโทรเช็ด",
+      "กดูดึงผู้เล่นไม่ครบปรับไหม ถ้าในกฎไม่มีแจ้งไม่ปรับ",
+      "ย้อนครบ ย้อนล่าสุด กรณีเกมส์เดียวกันย้อนต้องครบ แต่ถ้ามีเกม เกมต่อเกมทบ ไม่ปัดย้อนครบนับย้อนล่าสุดรับ",
+      "ด้านอยู่แต่คนด้านชวนคุยเรื่องอื่น ไม่นับด้าน",
+      "ด้านช็อตยิ่ง ด้านย้อนติดแซท ด้านย้อนติดประวัติเฟส ด้านซ้อนติดสลิป ด้านเรื่องละ30 นาที ด้านซ้อนด้านไม่นับจะนับด้าน\n\nล่าสุด",
+      "แคปศพ รับรู้ทั้ง2ฝ่ายนับหมด ทำผิดกฏก็หักปรับตามกฎ",
+      "กฎทุกสิ่งทุกอย่าง ต้องแจ้งก่อนกดหลังกดหรือระหว่างเล่นไม่นับทุกกรณี และ ข้อความที่แก้ไขทุกอย่างจะไม่นับ (ปักไม่ปัก\n\nนับหมด นับล่าสุด)",
+      "แจ้งออก : มีเวลา 30 นาทีนับจากบอกออก+ ป.-",
+      "กลางเกม: ขอย้อนได้เช็ดได้ ถ้าบอกออกละเช็ดเลย แต่ถ้าหากอีกคนบอกว่าเดี๋ยวมา/แปปหรือทำอะไรสักอย่างแล้วขอเช็ด\n\nเพื่อเอาเปรียบไม่ปรับไม่นับ องใจเอาปรับ",
+      "คนดู: ไม่หักไม่ปรับรู้ว่ามีกดออกบอกให้ออก",
+      "ด้านสามารถทำได้ทั้ง2แบบ แบบรูปแบบวิดีโอ และกรณ์เล่นอีกเครื่องสามารถอัด ย้อนเข้ากล้องถ่ายให้เห็นอีกเครื่องได้",
+      "แอปที่ลบล่าสุดในแบตเตอรี่: ต้องหาแอพที่ลบไปโหลดกลับมาภายใน 30 นาที ถ้าไม่โหลดกลับมาภายใน 30 นาทีปรับหมด/ เวลาหน้าจอ ไม่ปรับถ้าหลักฐานไม่เพียงพอ / ลืมiclud เข้าดูประวัติโหลดแอปไม่ได้ ไม่ปรับ (ประวัติโหลดแอพไม่ปรับอยู่แล้ว)",
+      "ช็อตแปลก รัสถอยกไม่ได้ทุกกรณี ยกเว้นตกลงกันทั้งคู่\n\nแชร์จอ นับเวลากลางส่งลิ้งค์ดีสฝั่งแปลกไม่เข้าแชร์จอ 30 นาทีปรับแพ้ค้านอื่นต่อไม่ได้\n\n-กรฉีดนไม่แปลกไม่เล่น ยอมรับว่าอีกฝั่งชนะ ด้านอื่นต่อได้ ไม่นับข้อดแปลกแล้ว\n\n-แซร์ออปิดจอขณะเล่นอยู่เกิน 2-3 นาที หลังจากตาม-ปรับ ปิดจอไม่ได้เล่น ไม่ปรับ"
+    ];
+    const CHECK_RULES=[
+      "เข้าสายรวมแชร์จอภายใน 5นาทีทุกคน นับจากเริ่มโทร\n\n(ยกเว้นคนเช็คจะแจ้งว่า เช็คเฉพาะคน ) หากไม่ได้แจ้งต้องแชร์จอทุกคน",
+      "เรื่อง ไม่ทำตาม หากอีกฝั่งไม่ทำตาม ให้แท็กกลางให้เข้าสายเลยค่ะ หากกลางเข้าสายไปแล้วยังไม่ทำตาม 5นาที ปรับแพ้ทุกกรณี (ถ้ามีคลิป\n\nคลิปต้องมีเสียงคลิปเต็มเท่านั้นไม่มีไม่ปรับ) ส่วนคลิปที่ไม่มีเสียง จะรู้ได้ไง คนเช็คสั่งอะไร แล้วมาพิมอีกอย่างในแชท กรณีนี้เราไม่ปรับค่ะ",
+      "โดนค้านให้เข้าย้อน ให้แคปย้อนส่งไว้เพื่ออีกฝั่งเหลี่ยมทำย้อนเราหาย (เพื่อตัวผู้เล่น)",
+      "4กรณีเช็ค Android ถูกสั่งให้เปลี่ยนชื่อdata หรือกด ซ่อมแซม ไม่ปรับทุกกรณี",
+      "4 กรณีเช็ค ios ถูกสั่งให้เปิดโหมด Voiceover หรือ โหมดคนพิการ และสั่งให้กดซ่อมแซม ห้ามกดนะคะ หากถูกสั่งให้กดไม่ปรับทุกกรณี",
+      "ไม่ทำตาม 5นาทีปรับแพ้ ต้องมีคลิปเท่านั้น",
+      "หากไม่มั่นใจ ว่ากดได้มั้ย หรือโหลดได้มั้ยให้ถามกลางก่อนเสมอ",
+      "เวลาแชร์จอคนที่โดนเช็คควรแชร์จอค้างไว้หน้าหลักนะคะ ถ้าค้างไว้หน้าโทรจะขึ้นเหมือนไม่ได้แชร์อยู่ | หากจอดำ จอหลุด จอมีปัญหา คน เช็คไม่แท็กตามไม่ปรับทุกกรณี หากตามจอแล้วภายใน 2นาที ไม่กลับมาแชร์จอ หรือ จอยังมีปัญหาอยู่ปรับทุกกรณี",
+      "ปิดจอแจ้งในแชทเท่านั้น ถ้าแจ้งในสายต้องมีกลางอยู่ด้วยนะคะ",
+      "กรณีจอมีปัญหา คนเช็คต้องมีคลิปตั้งแต่เริ่มเท่านั้น ส่งคลิปเช็คภายใน 30นาที หลังสั่งปิดจอ ทุกอย่างต้องมี หลักฐานนะคะ",
+      "ทุกอย่างที่จะค้านต้องมีคลิป รูปเท่านั้นกลางถึงจะตัดสินได้ ไม่มีไม่ปรับ ไม่นับค้าน"
+    ];
+    function setTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.t===t));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='p-'+t))}
+    function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+    function paint(listId,cntId,qId,arr){const q=document.getElementById(qId).value.trim().toLowerCase(),el=document.getElementById(listId),ce=document.getElementById(cntId);const rows=arr.map((t,i)=>({n:i+1,t})).filter(x=>!q||x.t.toLowerCase().includes(q)||String(x.n)===q);ce.textContent=q?`พบ ${rows.length} / ${arr.length} ข้อ`:`ทั้งหมด ${arr.length} ข้อ`;el.innerHTML=rows.length?rows.map(x=>`<article class="item"><div class="num">${x.n}</div><div class="txt">${esc(x.t)}</div></article>`).join(''):'<div class="txt">ไม่พบข้อกฎที่ค้นหา</div>'}
+    function drawMain(){paint('l-main','c-main','q-main',MAIN_RULES)}
+    function drawCheck(){paint('l-check','c-check','q-check',CHECK_RULES)}
+    let timer=null;
+    function copyText(txt,msg){const done=()=>{const t=document.getElementById('toast');t.textContent=msg||'คัดลอกแล้ว';t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done)}else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}}
+    drawMain();drawCheck();
+  </script>
+</body>
+</html>
