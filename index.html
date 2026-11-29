@@ -3,50 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>พี่แบงค์ — ศูนย์รวมกฎและช่องทางบริการ</title>
+  <title>ราซอส — WELCOME TO ราซอส</title>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#070709;--card:rgba(17,18,24,0.9);--silver:#f2f4f8;--mid:#b4bccb;--dim:#737c8f;--red:#ff2a55;--line:rgba(180,188,203,0.22);--r:16px}
+    :root{--bg:#060608;--card:rgba(15,16,22,0.9);--silver:#f4f6fa;--mid:#b8c0cf;--dim:#768094;--red:#ff1f4b;--red-glow:rgba(225,29,72,0.42);--line:rgba(195,204,220,0.24);--r:16px}
     *{box-sizing:border-box;margin:0;padding:0}
-    body{min-height:100vh;font-family:'Noto Sans Thai',sans-serif;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(225,29,72,0.22),transparent 65%),radial-gradient(circle at 18% 28%,rgba(148,163,184,0.12),transparent 55%),linear-gradient(180deg,#070709,#0d0e12 55%,#060608);color:var(--silver);line-height:1.65;overflow-x:hidden}
-    .smoke{position:fixed;inset:-15%;z-index:-1;pointer-events:none;opacity:.4;filter:blur(34px);background:radial-gradient(circle at 25% 35%,rgba(203,213,225,.12),transparent 36%),radial-gradient(circle at 78% 30%,rgba(225,29,72,.15),transparent 40%);animation:drift 16s ease-in-out infinite alternate}
-    @keyframes drift{from{transform:translate(-2%,-1%)}to{transform:translate(2%,2%)}}
-    .wrap{max-width:900px;margin:0 auto;padding:24px 16px 76px}
-    .hero{text-align:center;padding:32px 20px;border-radius:var(--r);background:linear-gradient(160deg,rgba(24,26,35,.94),rgba(10,11,15,.98));border:1px solid var(--line);box-shadow:0 20px 45px rgba(0,0,0,.75),0 0 26px rgba(225,29,72,.3);margin-bottom:18px}
-    .crown{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,rgba(255,42,85,.3),rgba(15,16,22,.95) 72%);border:1px solid rgba(255,255,255,.2);box-shadow:0 0 24px rgba(225,29,72,.45)}
-    .tag{display:inline-block;font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:2.4px;color:var(--red);background:rgba(225,29,72,.14);border:1px solid rgba(255,42,85,.35);padding:3px 11px;border-radius:999px;margin-bottom:8px}
-    .title{font-size:clamp(2rem,6vw,3.1rem);font-weight:700;background:linear-gradient(180deg,#fff,#cbd5e1 52%,#7b8496);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(225,29,72,.3))}
-    .sub{margin-top:6px;color:var(--mid);font-size:.95rem}.sub b{color:var(--red)}
-    .actions{margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+    body{min-height:100vh;font-family:'Noto Sans Thai',sans-serif;background:radial-gradient(ellipse 85% 55% at 50% 8%,rgba(225,29,72,0.25),transparent 65%),radial-gradient(circle at 15% 25%,rgba(203,213,225,0.16),transparent 52%),radial-gradient(circle at 86% 22%,rgba(225,29,72,0.2),transparent 54%),linear-gradient(180deg,#050507 0%,#0c0d12 48%,#050507 100%);color:var(--silver);line-height:1.65;overflow-x:hidden;position:relative}
+    .smoke{position:fixed;inset:-20%;z-index:-2;pointer-events:none;opacity:.55;filter:blur(36px);background:radial-gradient(circle at 20% 25%,rgba(210,218,230,0.18) 0%,transparent 36%),radial-gradient(circle at 80% 28%,rgba(255,31,75,0.2) 0%,transparent 38%),radial-gradient(circle at 50% 72%,rgba(148,163,184,0.14) 0%,transparent 42%);animation:drift 15s ease-in-out infinite alternate}
+    @keyframes drift{from{transform:translate(-2%,-1.5%) scale(1)}to{transform:translate(2.5%,2%) scale(1.04)}}
+    .chain-bg{position:fixed;z-index:-1;pointer-events:none;opacity:.28;filter:drop-shadow(0 6px 14px rgba(0,0,0,.95))}
+    .c-tl{top:-18px;left:-24px;width:240px;height:240px;transform:rotate(26deg)}
+    .c-tr{top:-18px;right:-24px;width:240px;height:240px;transform:rotate(-26deg) scaleX(-1)}
+    .c-bl{bottom:-20px;left:-24px;width:240px;height:240px;transform:rotate(154deg)}
+    .c-br{bottom:-20px;right:-24px;width:240px;height:240px;transform:rotate(-154deg) scaleX(-1)}
+    .wrap{max-width:900px;margin:0 auto;padding:22px 16px 80px}
+    .hero{position:relative;text-align:center;padding:34px 20px 30px;border-radius:var(--r);background:radial-gradient(circle at 50% 22%,rgba(255,31,75,0.22),transparent 58%),radial-gradient(circle at 22% 75%,rgba(203,213,225,0.14),transparent 55%),linear-gradient(165deg,rgba(22,24,33,0.94) 0%,rgba(8,9,13,0.98) 100%);border:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16),0 0 32px var(--red-glow);overflow:hidden;margin-bottom:18px}
+    .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(226,232,240,0.03) 0px,rgba(226,232,240,0.03) 2px,transparent 2px,transparent 14px)}
+    .crown-box{position:relative;z-index:1;width:72px;height:54px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 14px rgba(255,31,75,0.65))}
+    .welcome-sub{position:relative;z-index:1;font-family:'Chakra Petch',sans-serif;font-size:12px;letter-spacing:3.5px;color:#e2e8f0;text-transform:uppercase;margin-bottom:4px}
+    .welcome-sub span{color:var(--red);font-weight:700}
+    .title{position:relative;z-index:1;font-size:clamp(2.3rem,7vw,3.5rem);font-weight:700;letter-spacing:2px;line-height:1.15;background:linear-gradient(180deg,#ffffff 0%,#d8dee9 48%,#6c7588 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,31,75,0.45))}
+    .sub{position:relative;z-index:1;margin-top:10px;color:var(--mid);font-size:.94rem}.sub b{color:#ff4d70}
+    .actions{position:relative;z-index:1;margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
     .btn{padding:10px 16px;border-radius:11px;font-family:'Noto Sans Thai',sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:.2s}
-    .btn-red{background:linear-gradient(135deg,#e11d48,#881337);color:#fff;border-color:rgba(255,82,118,.5)}
+    .btn-red{background:linear-gradient(135deg,#e11d48,#881337);color:#fff;border-color:rgba(255,82,118,.55);box-shadow:0 8px 22px rgba(225,29,72,.35)}
     .btn-dark{background:rgba(255,255,255,.05);color:var(--silver);border-color:var(--line)}
-    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:10px;z-index:20;padding:7px;border-radius:var(--r);background:rgba(11,12,16,.9);backdrop-filter:blur(12px);border:1px solid var(--line);margin-bottom:18px}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:sticky;top:10px;z-index:20;padding:7px;border-radius:var(--r);background:rgba(10,11,15,.92);backdrop-filter:blur(12px);border:1px solid var(--line);margin-bottom:18px;box-shadow:0 12px 28px rgba(0,0,0,.7)}
     .tab{padding:10px 8px;border-radius:11px;border:1px solid transparent;background:none;color:var(--mid);font-family:'Noto Sans Thai',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center}
     .tab small{font-size:.72rem;color:var(--dim)}
-    .tab.active{color:#fff;background:linear-gradient(155deg,rgba(225,29,72,.28),rgba(24,26,35,.95));border-color:rgba(255,42,85,.45)}
+    .tab.active{color:#fff;background:linear-gradient(155deg,rgba(225,29,72,.3),rgba(22,24,33,.96));border-color:rgba(255,42,85,.5)}
     .tab.active small{color:#fda4af}
     .panel{display:none}.panel.active{display:block}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;box-shadow:0 16px 38px rgba(0,0,0,.6)}
-    .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(180,188,203,.14)}
-    .h-left{display:flex;align-items:center;gap:10px}.bar{width:5px;height:24px;border-radius:9px;background:linear-gradient(180deg,var(--red),#881337)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;box-shadow:0 16px 38px rgba(0,0,0,.65)}
+    .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid rgba(195,204,220,.15)}
+    .h-left{display:flex;align-items:center;gap:10px}.bar{width:5px;height:24px;border-radius:9px;background:linear-gradient(180deg,var(--red),#881337);box-shadow:0 0 12px rgba(255,31,75,.6)}
     .h-title{font-size:1.22rem;font-weight:700}.pill{font-size:.8rem;font-weight:600;color:#fecdd3;background:rgba(225,29,72,.16);border:1px solid rgba(255,42,85,.35);padding:3px 11px;border-radius:999px}
-    .search{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(9,10,14,.92);color:var(--silver);font-family:'Noto Sans Thai',sans-serif;font-size:.92rem;margin-bottom:14px;outline:none}
+    .search{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:rgba(8,9,13,.92);color:var(--silver);font-family:'Noto Sans Thai',sans-serif;font-size:.92rem;margin-bottom:14px;outline:none}
     .search:focus{border-color:var(--red)}
     .list{display:flex;flex-direction:column;gap:9px}
-    .item{display:grid;grid-template-columns:42px 1fr;gap:11px;align-items:start;padding:12px 14px;border-radius:11px;background:rgba(11,12,17,.8);border:1px solid rgba(180,188,203,.11)}
-    .num{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(145deg,rgba(225,29,72,.38),rgba(30,33,45,.95));border:1px solid rgba(255,42,85,.45)}
-    .txt{color:#e2e8f0;font-size:.94rem;white-space:pre-line;word-break:break-word}
+    .item{display:grid;grid-template-columns:42px 1fr;gap:11px;align-items:start;padding:12px 14px;border-radius:11px;background:rgba(10,11,16,.82);border:1px solid rgba(195,204,220,.12)}
+    .num{height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(145deg,rgba(225,29,72,.4),rgba(28,31,42,.95));border:1px solid rgba(255,42,85,.45)}
+    .txt{color:#e6ebf2;font-size:.94rem;white-space:pre-line;word-break:break-word}
     .pay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px}
-    .pay{padding:16px;border-radius:11px;background:rgba(12,13,18,.92);border:1px solid var(--line)}
+    .pay{padding:16px;border-radius:11px;background:rgba(11,12,17,.92);border:1px solid var(--line)}
     .pay-lbl{font-size:.8rem;color:#fda4af;font-weight:600;margin-bottom:6px}
     .pay-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
     .pay-no{font-family:'Chakra Petch',sans-serif;font-size:1.25rem;font-weight:700;color:#fff}
     .copy{padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:var(--silver);font-family:'Noto Sans Thai',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer}
     .note{padding:13px 15px;border-radius:11px;background:rgba(225,29,72,.1);border:1px solid rgba(255,42,85,.35);color:#ffe4e6;font-size:.9rem}
-    .g-list{display:grid;gap:10px}.g-item{padding:13px 15px;border-radius:11px;background:rgba(11,12,17,.82);border-left:3px solid var(--red);border-top:1px solid rgba(180,188,203,.12);border-right:1px solid rgba(180,188,203,.12);border-bottom:1px solid rgba(180,188,203,.12)}
+    .g-list{display:grid;gap:10px}.g-item{padding:13px 15px;border-radius:11px;background:rgba(10,11,16,.84);border-left:3px solid var(--red);border-top:1px solid rgba(195,204,220,.12);border-right:1px solid rgba(195,204,220,.12);border-bottom:1px solid rgba(195,204,220,.12)}
     .g-item h3{font-size:.98rem;color:#fff;margin-bottom:3px}.g-item p{font-size:.9rem;color:var(--mid)}
-    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:#111218;color:#fff;border:1px solid var(--red);padding:10px 16px;border-radius:10px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:99;white-space:nowrap}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:#101117;color:#fff;border:1px solid var(--red);padding:10px 16px;border-radius:10px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:99;white-space:nowrap}
     .toast.show{opacity:1;transform:translate(-50%,0)}
     .foot{text-align:center;margin-top:24px;color:var(--dim);font-size:.82rem}
     @media(max-width:700px){.tabs{grid-template-columns:repeat(2,1fr)}.pay-grid{grid-template-columns:1fr}}
@@ -54,14 +61,18 @@
 </head>
 <body>
   <div class="smoke"></div>
+  <svg class="chain-bg c-tl" viewBox="0 0 220 220" fill="none" aria-hidden="true"><g stroke="#cbd5e1" stroke-width="5.5"><rect x="16" y="16" width="52" height="24" rx="12" transform="rotate(45 42 28)"/><rect x="50" y="50" width="52" height="24" rx="12" transform="rotate(45 76 62)"/><rect x="84" y="84" width="52" height="24" rx="12" transform="rotate(45 110 96)"/><rect x="118" y="118" width="52" height="24" rx="12" transform="rotate(45 144 130)"/></g></svg>
+  <svg class="chain-bg c-tr" viewBox="0 0 220 220" fill="none" aria-hidden="true"><g stroke="#ff2a55" stroke-width="5.5"><rect x="16" y="16" width="52" height="24" rx="12" transform="rotate(45 42 28)"/><rect x="50" y="50" width="52" height="24" rx="12" transform="rotate(45 76 62)"/><rect x="84" y="84" width="52" height="24" rx="12" transform="rotate(45 110 96)"/><rect x="118" y="118" width="52" height="24" rx="12" transform="rotate(45 144 130)"/></g></svg>
+  <svg class="chain-bg c-bl" viewBox="0 0 220 220" fill="none" aria-hidden="true"><g stroke="#ff2a55" stroke-width="5.5"><rect x="16" y="16" width="52" height="24" rx="12" transform="rotate(45 42 28)"/><rect x="50" y="50" width="52" height="24" rx="12" transform="rotate(45 76 62)"/><rect x="84" y="84" width="52" height="24" rx="12" transform="rotate(45 110 96)"/><rect x="118" y="118" width="52" height="24" rx="12" transform="rotate(45 144 130)"/></g></svg>
+  <svg class="chain-bg c-br" viewBox="0 0 220 220" fill="none" aria-hidden="true"><g stroke="#cbd5e1" stroke-width="5.5"><rect x="16" y="16" width="52" height="24" rx="12" transform="rotate(45 42 28)"/><rect x="50" y="50" width="52" height="24" rx="12" transform="rotate(45 76 62)"/><rect x="84" y="84" width="52" height="24" rx="12" transform="rotate(45 110 96)"/><rect x="118" y="118" width="52" height="24" rx="12" transform="rotate(45 144 130)"/></g></svg>
   <main class="wrap">
     <header class="hero">
-      <div class="crown"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M3 18L5 8L9.5 13L12 6L14.5 13L19 8L21 18H3Z" fill="#f8fafc" stroke="#ff2a55" stroke-width="1.4" stroke-linejoin="round"/><rect x="3.5" y="19.5" width="17" height="2" rx="1" fill="#ff2a55"/><circle cx="12" cy="14.5" r="1.4" fill="#ff2a55"/></svg></div>
-      <div class="tag">CHAIN &amp; CROWN DARK EDITION</div>
-      <h1 class="title">พี่แบงค์</h1>
+      <div class="crown-box" aria-hidden="true"><svg width="64" height="44" viewBox="0 0 64 44" fill="none"><path d="M6 34L12 10L23 22L32 5L41 22L52 10L58 34H6Z" fill="url(#cg)" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round"/><polygon points="32,15 36,22 32,29 28,22" fill="#ff1f4b"/><rect x="8" y="36" width="48" height="4" rx="2" fill="#cbd5e1"/><defs><linearGradient id="cg" x1="32" y1="5" x2="32" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset="0.55" stop-color="#94a3b8"/><stop offset="1" stop-color="#334155"/></linearGradient></defs></svg></div>
+      <div class="welcome-sub">WELCOME TO <span>ราซอส</span></div>
+      <h1 class="title">ราซอส</h1>
       <p class="sub"><b>กฎหลัก 33 ข้อ</b> • <b>กฎเช็กกลาง ราซอส 11 ข้อ</b> • ช่องโอนเงิน • แนวทางการบริการ</p>
       <div class="actions">
-        <a class="btn btn-red" href="https://discord.gg/nB3MGy49F" target="_blank" rel="noopener noreferrer">เข้า Discord พี่แบงค์</a>
+        <a class="btn btn-red" href="https://discord.gg/nB3MGy49F" target="_blank" rel="noopener noreferrer">เข้า Discord ราซอส</a>
         <button class="btn btn-dark" type="button" onclick="copyText('https://discord.gg/nB3MGy49F','คัดลอกลิงก์ดิสแล้ว')">คัดลอกลิงก์ดิส</button>
       </div>
     </header>
@@ -71,11 +82,11 @@
       <button class="tab" type="button" data-t="pay" onclick="setTab('pay')"><span>ช่องทางโอน</span><small>กสิกร / วอเล็ต</small></button>
       <button class="tab" type="button" data-t="svc" onclick="setTab('svc')"><span>แนวทางบริการ</span><small>การดูแล &amp; ติดต่อ</small></button>
     </nav>
-    <section id="p-main" class="panel active"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">กฎหลัก — พี่แบงค์</h2></div><span class="pill" id="c-main">ทั้งหมด 33 ข้อ</span></div><input id="q-main" class="search" type="search" placeholder="ค้นหากฎหลัก..." oninput="drawMain()"/><div id="l-main" class="list"></div></div></section>
+    <section id="p-main" class="panel active"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">กฎหลัก — ราซอส</h2></div><span class="pill" id="c-main">ทั้งหมด 33 ข้อ</span></div><input id="q-main" class="search" type="search" placeholder="ค้นหากฎหลัก..." oninput="drawMain()"/><div id="l-main" class="list"></div></div></section>
     <section id="p-check" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">กฎเช็กกลาง ราซอส</h2></div><span class="pill" id="c-check">ทั้งหมด 11 ข้อ</span></div><input id="q-check" class="search" type="search" placeholder="ค้นหากฎเช็กกลาง..." oninput="drawCheck()"/><div id="l-check" class="list"></div></div></section>
-    <section id="p-pay" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">ช่องทางการโอนเงิน — พี่แบงค์</h2></div><span class="pill">ตรวจชื่อก่อนโอน</span></div><div class="pay-grid"><div class="pay"><div class="pay-lbl">ธนาคารกสิกรไทย</div><div class="pay-row"><span class="pay-no">207-8-47812-0</span><button class="copy" type="button" onclick="copyText('207-8-47812-0','คัดลอกเลขกสิกรแล้ว')">คัดลอก</button></div><div>ชื่อบัญชี: <b>นพดล บุญนะ</b></div></div><div class="pay"><div class="pay-lbl">TrueMoney Wallet</div><div class="pay-row"><span class="pay-no">0948383279</span><button class="copy" type="button" onclick="copyText('0948383279','คัดลอกเบอร์วอเล็ตแล้ว')">คัดลอก</button></div><div>ชื่อบัญชี: <b>นพดล บุญนะ</b></div></div></div><div class="note">ตรวจสอบเลขบัญชี/เบอร์วอเล็ต และชื่อบัญชี <b>นพดล บุญนะ</b> ให้ตรงทุกครั้งก่อนโอน และเก็บสลิปไว้เป็นหลักฐาน</div></div></section>
-    <section id="p-svc" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">แนวทางการให้บริการ — พี่แบงค์</h2></div><span class="pill">ชัดเจน • มีหลักฐาน</span></div><div class="g-list"><div class="g-item"><h3>1. ยึดตามกฎและหลักฐาน</h3><p>ตัดสินตามกฎหลัก 33 ข้อ กฎเช็กกลาง ราซอส 11 ข้อ และหลักฐานคลิป/รูปที่ครบถ้วน</p></div><div class="g-item"><h3>2. การแจ้งกฎและแก้ไข</h3><p>ยึดตามกฎที่แจ้งก่อนเริ่มรายการ ข้อความแก้ไขหรือแจ้งทีหลังให้เป็นไปตามกฎ</p></div><div class="g-item"><h3>3. ช่องทางติดต่อหลัก</h3><p>เข้า Discord พี่แบงค์ได้ที่ <a href="https://discord.gg/nB3MGy49F" target="_blank" rel="noopener noreferrer" style="color:#fda4af">https://discord.gg/nB3MGy49F</a></p></div><div class="g-item"><h3>4. การโอนเงิน</h3><p>กสิกรไทย <b>207-8-47812-0</b> หรือ TrueMoney Wallet <b>0948383279</b> ชื่อ <b>นพดล บุญนะ</b></p></div></div></div></section>
-    <footer class="foot">พี่แบงค์ • ศูนย์รวมกฎและช่องทางบริการ</footer>
+    <section id="p-pay" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">ช่องทางการโอนเงิน — ราซอส</h2></div><span class="pill">ตรวจชื่อก่อนโอน</span></div><div class="pay-grid"><div class="pay"><div class="pay-lbl">ธนาคารกสิกรไทย</div><div class="pay-row"><span class="pay-no">207-8-47812-0</span><button class="copy" type="button" onclick="copyText('207-8-47812-0','คัดลอกเลขกสิกรแล้ว')">คัดลอก</button></div><div>ชื่อบัญชี: <b>นพดล บุญนะ</b></div></div><div class="pay"><div class="pay-lbl">TrueMoney Wallet</div><div class="pay-row"><span class="pay-no">0948383279</span><button class="copy" type="button" onclick="copyText('0948383279','คัดลอกเบอร์วอเล็ตแล้ว')">คัดลอก</button></div><div>ชื่อบัญชี: <b>นพดล บุญนะ</b></div></div></div><div class="note">ตรวจสอบเลขบัญชี/เบอร์วอเล็ต และชื่อบัญชี <b>นพดล บุญนะ</b> ให้ตรงทุกครั้งก่อนโอน และเก็บสลิปไว้เป็นหลักฐาน</div></div></section>
+    <section id="p-svc" class="panel"><div class="card"><div class="head"><div class="h-left"><span class="bar"></span><h2 class="h-title">แนวทางการให้บริการ — ราซอส</h2></div><span class="pill">ชัดเจน • มีหลักฐาน</span></div><div class="g-list"><div class="g-item"><h3>1. ยึดตามกฎและหลักฐาน</h3><p>ตัดสินตามกฎหลัก 33 ข้อ กฎเช็กกลาง ราซอส 11 ข้อ และหลักฐานคลิป/รูปที่ครบถ้วน</p></div><div class="g-item"><h3>2. การแจ้งกฎและแก้ไข</h3><p>ยึดตามกฎที่แจ้งก่อนเริ่มรายการ ข้อความแก้ไขหรือแจ้งทีหลังให้เป็นไปตามกฎ</p></div><div class="g-item"><h3>3. ช่องทางติดต่อหลัก</h3><p>เข้า Discord ราซอสได้ที่ <a href="https://discord.gg/nB3MGy49F" target="_blank" rel="noopener noreferrer" style="color:#fda4af">https://discord.gg/nB3MGy49F</a></p></div><div class="g-item"><h3>4. การโอนเงิน</h3><p>กสิกรไทย <b>207-8-47812-0</b> หรือ TrueMoney Wallet <b>0948383279</b> ชื่อ <b>นพดล บุญนะ</b></p></div></div></div></section>
+    <footer class="foot">WELCOME TO ราซอส • ศูนย์รวมกฎและช่องทางบริการ</footer>
   </main>
   <div id="toast" class="toast"></div>
   <script>
